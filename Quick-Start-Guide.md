@@ -11,6 +11,10 @@ Let's go through how you can use each method to predict and export brain regions
 ## Preparation
 For best results, make sure that all of your brain images are 512x512 and in .png format; you can resize multiple images at once using [ImageJ](https://imagej.nih.gov/ij/download.html) and its [Scale](https://imagejdocu.tudor.lu/gui/image/scale) function. Rename them so that they are sequentially named starting from 0 (e.g. 0.png, 1.png, 2.png, ...). Lastly, place all of your brain images in a single directory with no other images in it.
 
+The GUI method is outlined right below; you can also [skip to the command line method](#Command-Line-Interface-(CLI)-method) if you prefer to work in a coding environment.
+
+***
+
 ## Graphical User Interface (GUI) method
 1. If you haven't already done so, open your favourite command line application (e.g. Terminal on Mac or Linux, or Command Prompt on Windows) and activate the DeepLabCut environment for your computer by typing `activate` followed by the name of the DeepLabCut environment that you installed (based on [the instructions given here](https://github.com/AlexEMG/DeepLabCut/blob/master/conda-environments/README.md)).
 2. Make sure you're in the top level of the `mesonet` folder in your command line, then type `cd mesonet`to enter the main MesoNet folder.
@@ -53,6 +57,9 @@ What do these colours mean? These are cues to help you identify which brain regi
 * The last option, "Predict landmark locations only (no segmentation)", only predicts the locations of the bregma, lambda, and left and right sutures on your brain images (these are normally used as part of the analysis process in the above methods), and outputs them to a data file and plots them on your brain images.
 
 7. Congrats, you're done! You can now go to the save folder that you selected and find all of the data files and products of this analysis, including the images output by each step, the landmark predictions, and your .mat files (if you chose to generate them).
+
+
+***
 
 ## Command Line Interface (CLI) method
 
