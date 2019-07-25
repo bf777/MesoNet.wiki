@@ -11,7 +11,7 @@ Let's go through how you can use each method to predict and export brain regions
 ## Preparation
 For best results, make sure that all of your brain images are 512x512 and in .png format; you can resize multiple images at once using [ImageJ](https://imagej.nih.gov/ij/download.html) and its [Scale](https://imagejdocu.tudor.lu/gui/image/scale) function. Rename them so that they are sequentially named starting from 0 (e.g. 0.png, 1.png, 2.png, ...). Lastly, place all of your brain images in a single directory with no other images in it.
 
-The GUI method is outlined right below; you can also [skip to the command line method](#command-line-interface-(cli)-method) if you prefer to work in a coding environment.
+The GUI method is outlined right below; you can also [skip to the command line method](#command-line-interface-method) if you prefer to work in a coding environment.
 
 ***
 
@@ -61,7 +61,7 @@ What do these colours mean? These are cues to help you identify which brain regi
 
 ***
 
-## Command Line Interface (CLI) method
+## Command Line Interface method
 
 
 
