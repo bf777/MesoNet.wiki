@@ -33,5 +33,24 @@ You can now use the arrow buttons at the bottom of the screen, or the left and r
 * Leave "Predict using U-net" alone unless you have a machine learning model (selected in the white box above) that you've trained to segment your specific brain images. If you do have such a model, click this button to predict the shape and location of each brain region in your brain image based on your model.
 * Select "Generate mask of brain using U-net" to use our pre-trained U-net model to predict the outline of the brain in your brain image; this generates a grayscale mask with the brain in white and surrounding regions in black or gray. The GUI will look something like this:
 
-![The screen that appears after running "Generate mask of brain using U-net"](https://github.com/bf777/MesoNet/blob/master/img/unet_mask.PNG)
+![The screen that appears after running "Generate mask of brain using U-net"](https://github.com/bf777/MesoNet/blob/master/img/unet_mask_2.PNG)
+
+* The main feature you'll probably want to use is "Predict brain regions using landmarks". Select this option to automatically predict brain regions in all of your brain images. If you ran "Generate mask of brain using U-net" (i.e. you generated masks of the brain already), simply re-select your input brain images as in Step 4, then click this button to use the masks you've already created to analyze your brain images. If you didn't run that step, selecting "Predict brain regions using landmarks" will automatically generate these masks for you. After running this step (which may take a couple of minutes depending on your processor speed), the GUI will look something like this:
+
+![The screen that appears after running "Predict brain regions using landmarks"]
+(https://github.com/bf777/MesoNet/blob/master/img/output_1.PNG)
+
+* The numerical labels on this brain image correspond to the order in which MesoNet identified the brain regions in your image. In general, brain regions in each image which have the same number are considered by MesoNet to be the same brain region. If you selected the "Save predicted regions as .mat files" checkbox, the numbers on those files also correspond to the brain regions you see here. 
+
+* You can browse through the segmented brain images using the left and right arrow buttons at the bottom of the screen, or the left and right arrow keys on your keyboard. Another segmented brain image may look like this:
+
+![Another screen that appears after running "Predict brain regions using landmarks"]
+(https://github.com/bf777/MesoNet/blob/master/img/output_2.PNG)
+
+What do these colours mean? These are cues to help you identify which brain regions are consistently predicted from one image to the next, and which are not. 
+* A **green** label means that the brain region corresponds almost exactly with the same brain region in the previous image; you can be quite sure that these regions are consistent across your images. 
+* A **blue** label means that the brain region is quite close to the same brain region in the previous image; it may be slightly mislabelled (i.e. the label for that brain region might correspond to an adjacent brain region in the previous image). 
+* A **red** label means that the brain region is not close to the same brain region in the previous image; it may be completely mislabelled. All of the brain regions in the first image are in red because there is no previous image with which regions can be compared.
+
+
 
