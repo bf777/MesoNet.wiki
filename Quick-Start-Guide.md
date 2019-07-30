@@ -75,7 +75,7 @@ output_file = 'path/to/input/folder'
 ```
 mesonet.config_project(input_file, output_file, 'test')
 ```
-The 'test' command indicates that this config file will be used to apply an existing model to predict brain regions. We'll be adding the ability to train a new brain region segmentation model through this method soon! This step will generate a config file in the `output_file` directory (i.e. save directory) that you defined. You can open this file (`mesonet_test_config.yaml`) with any text editor; the details of its parameters can be found [here]().
+The 'test' command indicates that this config file will be used to apply an existing model to predict brain regions. We'll be adding the ability to train a new brain region segmentation model through this method soon! This step will generate a config file in the `output_file` directory (i.e. save directory) that you defined. You can open this file (`mesonet_test_config.yaml`) with any text editor; the details of its parameters can be found [here](https://github.com/bf777/MesoNet/wiki/Config-File-Guide).
 
 7. Define the path to this config file by running:
 ```
