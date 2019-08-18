@@ -50,7 +50,7 @@ You can now use the arrow buttons at the bottom of the screen, or the left and r
 
 ![Another screen that appears after running "Predict brain regions using landmarks"](https://github.com/bf777/MesoNet/blob/master/img/output_2.PNG)
 
-7. Congrats, you're done! You can now go to the save folder that you selected and find all of the data files and products of this analysis, including the images output by each step, the landmark predictions, and your .mat files (if you chose to generate them).
+7. Congrats, you're done! You can now go to the save folder that you selected and find all of the data files and products of this analysis, including the images output by each step, the landmark predictions, and your .mat files (if you chose to generate them). In the save folder, you'll also find a file called 'mesonet_test_config.yaml'; this is a file containing all of the settings you defined for this analysis in the GUI, and you can use this config file in the command line method described below to extend your analysis in the command line.
 
 
 ***
@@ -117,6 +117,20 @@ output_file = 'path/to/output/folder'
 ```
 ```
 config_file = mesonet.config_project(input_file, output_file, 'test')
+```
+```
+mesonet.predict_regions(config_file)
+```
+```
+mesonet.predict_dlc(config_file)
+```
+
+* If you want to rerun or continue an existing analysis (e.g. continue an analysis you started in the GUI):
+```
+import mesonet
+```
+```
+config_file = 'path/to/config/file'
 ```
 ```
 mesonet.predict_regions(config_file)
