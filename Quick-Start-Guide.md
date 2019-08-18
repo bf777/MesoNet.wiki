@@ -73,23 +73,23 @@ output_file = 'path/to/input/folder'
 ```
 6. MesoNet's command line interface works using configuration files that define - and allow you to customize - settings for each analysis. To generate a config file for your analysis, run:
 ```
-mesonet.config_project(input_file, output_file, 'test')
+config_file = mesonet.config_project(input_file, output_file, 'test')
 ```
 The 'test' command indicates that this config file will be used to apply an existing model to predict brain regions. We'll be adding the ability to train a new brain region segmentation model through this method soon! This step will generate a config file in the `output_file` directory (i.e. save directory) that you defined. You can open this file (`mesonet_test_config.yaml`) with any text editor; the details of its parameters can be found [here](https://github.com/bf777/MesoNet/wiki/Config-File-Guide).
 
-7. Define the path to this config file by running:
+If you didn't type 'config_file =' before the command above, define the path to this config file by running:
 ```
 config_file = 'path/to/config/file'
 ```
 where 'path/to/config/file' is the full path to the config file in your save directory.
 
-8. The analysis itself runs in two steps. Firstly, to generate the masks of the brain's outline to be used in the second stage of the analysis, run:
+7. The analysis itself runs in two steps. Firstly, to generate the masks of the brain's outline to be used in the second stage of the analysis, run:
 ```
 mesonet.predict_regions(config_file)
 ```
 After running this step, you may wish to look at your save folder. It will now have a couple of new folders, one of which is called `output_mask`. This folder contains the masks of the brain's outline.
 
-9. Lastly, run:
+8. Lastly, run:
 ```
 mesonet.predict_dlc(config_file)
 ```
@@ -116,10 +116,7 @@ input_file = 'path/to/input/folder'
 output_file = 'path/to/output/folder'
 ```
 ```
-mesonet.config_project(input_file, output_file, 'test')
-```
-```
-config_file = 'path/to/config/file'
+config_file = mesonet.config_project(input_file, output_file, 'test')
 ```
 ```
 mesonet.predict_regions(config_file)
@@ -131,3 +128,4 @@ mesonet.predict_dlc(config_file)
 
 
 
+ 
