@@ -20,12 +20,12 @@ The GUI method is outlined right below; you can also [skip to the command line m
 2. Make sure you're in the top level of the `mesonet` folder in your command line, then type `cd mesonet`to enter the main MesoNet folder.
 3. Type `gui.py` at the command line to start the GUI. You should see a screen like this:
 
-![The screen that appears when you start MesoNet](https://github.com/bf777/MesoNet/blob/master/img/step1.PNG)
+![The screen that appears when you start MesoNet](https://github.com/bf777/MesoNet/blob/master/img/step1_new.PNG)
 
 4. Next to "Input folder" at the top of the screen, click "Browse..." and select a folder containing your brain images, which should be in the format outlined above in the Preparation section. Don't be alarmed if nothing appears in the directory - if you have images matching these criteria in the directory, they will appear in the GUI!
 5. Next to "Save folder" at the top of the screen, click "Browse..." and select (or create) an empty folder to which you want to save your analyses. After you've selected the folder, you should see a screen that looks like this:
 
-![The screen that appears after selecting a save folder](https://github.com/bf777/MesoNet/blob/master/img/step2.PNG)
+![The screen that appears after selecting a save folder](https://github.com/bf777/MesoNet/blob/master/img/step2_new.PNG)
 
 You can now use the arrow buttons at the bottom of the screen, or the left and right arrow keys on your keyboard, to browse through all of the images that MesoNet will analyze.
 
@@ -36,19 +36,19 @@ You can now use the arrow buttons at the bottom of the screen, or the left and r
 * Select "Align using sensory map" *only* if you have images of functional activity in the brain, and a set of coordinates for peaks of functional activity overlaid on a brain atlas that corresponds to these images. This will allow you to use your functional activity data to potentially improve the quality of the brain region predictions. If you have such images, create a folder called "sensory" in the same directory as your input brain images, and put your sensory maps in this folder using the rules outlined in the [Preparation section]((#preparation) above.
 * Select "Get boundaries of brain using U-net" to use our pre-trained U-net model to predict the outline of the brain in your brain image; this generates a grayscale mask with the brain in white and surrounding regions in black or gray. The GUI will look something like this:
 
-![The screen that appears after running "Generate mask of brain using U-net"](https://github.com/bf777/MesoNet/blob/master/img/unet_mask_2.PNG)
+![The screen that appears after running "Generate mask of brain using U-net"](https://github.com/bf777/MesoNet/blob/master/img/unet_mask_new.PNG)
 
 * "Predict landmark locations" only predicts the locations of the bregma, lambda, and left and right sutures on your brain images (these are normally used as part of the analysis process in the above methods), and outputs them to a data file and plots them on your brain images.
 * The main feature you'll probably want to use is "Predict brain regions using landmarks". Select this option to automatically predict brain regions in all of your brain images. If you ran "Get boundaries of brain using U-net" (i.e. you generated masks of the brain already), simply re-select your input brain images as in Step 4, then click this button to use the masks you've already created to analyze your brain images. If you didn't run that step, selecting "Predict brain regions using landmarks" will automatically generate these masks for you. After running this step (which may take a couple of minutes depending on your processor speed), the GUI will look something like this:
 
-![The screen that appears after running "Predict brain regions using landmarks"](https://github.com/bf777/MesoNet/blob/master/img/output_1.PNG)
+![The screen that appears after running "Predict brain regions using landmarks"](https://github.com/bf777/MesoNet/blob/master/img/output_new.PNG)
 
 * The numerical labels on this brain image correspond to the order in which MesoNet identified the brain regions in your image. In general, brain regions in each image which have the same number are considered by MesoNet to be the same brain region. If you selected the "Save predicted regions as .mat files" checkbox, the numbers on those files also correspond to the brain regions you see here. 
-* Leave "Predict brain regions using custom U-net model" alone unless you have a machine learning model (selected in the white box above) that you've trained to segment your specific brain images. If you do have such a model, click this button to predict the shape and location of each brain region in your brain image based on your model.
+* Leave "Predict brain regions directly using pretrained U-net model" alone unless you have a machine learning model (selected in the white box above) that you've trained to segment your specific brain images. If you do have such a model, click this button to predict the shape and location of each brain region in your brain image based on your model.
 
-* You can browse through the segmented brain images using the left and right arrow buttons at the bottom of the screen, or the left and right arrow keys on your keyboard. Another segmented brain image may look like this:
+* You can browse through the segmented brain images using the left and right arrow buttons at the bottom of the screen, or the left and right arrow keys on your keyboard.
 
-![Another screen that appears after running "Predict brain regions using landmarks"](https://github.com/bf777/MesoNet/blob/master/img/output_2.PNG)
+* You can also use MesoNet as a quick interface for evaluating animal behaviour using DeepLabCut. First, place the .yaml config file for your DeepLabCut pose estimation model in `dlc -> behavior` in the `mesonet` subfolder. Next, select a set of images that you'd like to analyse for a behavior in the Behavior Input folder at the top of the screen; select a folder to which you'd like to save these images using the Behavior Save folder; then click the "Predict animal movements" button on the right. Please note that this feature is experimental.
 
 7. Congrats, you're done! You can now go to the save folder that you selected and find all of the data files and products of this analysis, including the images output by each step, the landmark predictions, and your .mat files (if you chose to generate them). In the save folder, you'll also find a file called 'mesonet_test_config.yaml'; this is a file containing all of the settings you defined for this analysis in the GUI, and you can use this config file in the command line method described below to extend your analysis in the command line.
 
