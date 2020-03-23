@@ -17,8 +17,13 @@ The GUI method is outlined right below; you can also [skip to the command line m
 
 ## Graphical User Interface (GUI) method
 1. If you haven't already done so, open your favourite command line application (e.g. Terminal on Mac or Linux, or Command Prompt on Windows) and activate the DeepLabCut environment for your computer by typing `activate` followed by the name of the DeepLabCut environment that you installed (based on [the instructions given here](https://github.com/AlexEMG/DeepLabCut/blob/master/conda-environments/README.md)).
-2. Make sure you're in the top level of the `mesonet` folder in your command line, then type `cd mesonet`to enter the main MesoNet folder.
-3. Type `gui.py` at the command line to start the GUI. You should see a screen like this:
+2. Start IPython by typing `ipython` at the command line.
+3. To start the gui, type:
+```
+import mesonet
+mesonet.gui_start()
+```
+You should see a screen like this:
 
 ![The screen that appears when you start MesoNet](https://github.com/bf777/MesoNet/blob/master/img/step1_new.PNG)
 
@@ -60,18 +65,17 @@ You can now use the arrow buttons at the bottom of the screen, or the left and r
 If you want to have more control over the parameters of MesoNet's analysis, or simply feel more comfortable working with a bit of IPython, then we also offer a straightforward command line interface.
 
 1. If you haven't already done so, open your favourite command line application (e.g. Terminal on Mac or Linux, or Command Prompt on Windows) and activate the DeepLabCut environment for your computer by typing `activate` followed by the name of the DeepLabCut environment that you installed (based on [the instructions given here](https://github.com/AlexEMG/DeepLabCut/blob/master/conda-environments/README.md)).
-2. Make sure you're in the top level of the `mesonet` folder in your command line, then type `cd mesonet`to enter the main MesoNet folder.
-3. Type `ipython` to enter the IPython interpreter, then import the MesoNet package by typing `import mesonet`.
-4. First, we need to define the folder containing your input brain images:
+2. Type `ipython` to enter the IPython interpreter, then import the MesoNet package by typing `import mesonet`.
+3. First, we need to define the folder containing your input brain images:
 ```
 input_file = 'path/to/input/folder'
 ```
 where path/to/input/folder is the folder containing your input images (make sure they're in the format discussed above in [Preparation](#preparation)). If you're on Windows, make sure to add an r before the first single quote (e.g. `r'C:\...'`).
-5. Now, define the folder to which you'll save the output brain images:
+4. Now, define the folder to which you'll save the output brain images:
 ```
 output_file = 'path/to/input/folder'
 ```
-6. MesoNet's command line interface works using configuration files that define - and allow you to customize - settings for each analysis. To generate a config file for your analysis, run:
+5. MesoNet's command line interface works using configuration files that define - and allow you to customize - settings for each analysis. To generate a config file for your analysis, run:
 ```
 config_file = mesonet.config_project(input_file, output_file, 'test')
 ```
@@ -83,13 +87,13 @@ config_file = 'path/to/config/file'
 ```
 where 'path/to/config/file' is the full path to the config file in your save directory.
 
-7. The analysis itself runs in two steps. Firstly, to generate the masks of the brain's outline to be used in the second stage of the analysis, run:
+6. The analysis itself runs in two steps. Firstly, to generate the masks of the brain's outline to be used in the second stage of the analysis, run:
 ```
 mesonet.predict_regions(config_file)
 ```
 After running this step, you may wish to look at your save folder. It will now have a couple of new folders, one of which is called `output_mask`. This folder contains the masks of the brain's outline.
 
-8. Lastly, run:
+7. Lastly, run:
 ```
 mesonet.predict_dlc(config_file)
 ```
@@ -99,9 +103,6 @@ to generate the segmented brain regions! These will be saved in the `output_over
 * Save brain images as outlined in [Preparation](#preparation)
 ```
 conda activate [your DeepLabCut environment, e.g. dlc-windowsGPU]
-```
-```
-cd mesonet/mesonet
 ```
 ```
 ipython
