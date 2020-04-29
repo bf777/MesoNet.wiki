@@ -8,7 +8,7 @@ When you are _testing_ a MesoNet model, you will get a config file called `meson
 
 `config` (default: `dlc/config.yaml`): The location (within the MesoNet repository) of a DeepLabCut config file that references the landmark alignment model that we provide with MesoNet. Don't change this unless you have your own DeepLabCut model for identifying cortical landmarks that you would like to use instead.
 
-`git_repo_base` (no default): The automatically determined location of your MesoNet git repository, which is necessary to access the U-net and DLC models that we provide. Do not change this path manually unless you're moving the git repository around after creating this config file (the repository will automatically be located each time you generate this config file).
+`git_repo_base` (automatically determined): The automatically determined location of your MesoNet git repository, which is necessary to access the U-net and DLC models that we provide. Do not change this path manually unless you're moving the git repository around after creating this config file (the repository will automatically be located each time you generate this config file).
 
 `input_file` (no default): The full path to the folder containing your input brain images. This must be specified as an argument to `mesonet.config_project` when you create this config file, but you can change the path here at any time.
 
@@ -24,8 +24,20 @@ When you are _testing_ a MesoNet model, you will get a config file called `meson
 
 `sensory_path` (no default): The full path to the folder containing the functional images optionally used for further aligning each input brain image. Ensure that this folder contains one folder for each input brain image, with three sensory images from that particular brain in each subfolder.
 
-`threshold` (default: 0.0001): Adjusts the sensitivity of the algorithm used to define individual brain regions from the brain atlas. **NOTE:** Changing this number may significantly change the quality of the brain region predictions; only change it if your brain images are not being segmented properly! In general, increasing this number causes each brain region contour to be smaller (less like the brain atlas); decreasing this number causes each brain region contour to be larger (more like the brain atlas).
+`threshold` (default: `0.0001`): Adjusts the sensitivity of the algorithm used to define individual brain regions from the brain atlas. **NOTE:** Changing this number may significantly change the quality of the brain region predictions; only change it if your brain images are not being segmented properly! In general, increasing this number causes each brain region contour to be smaller (less like the brain atlas); decreasing this number causes each brain region contour to be larger (more like the brain atlas).
 
 ### Training config file
 
 When you are _training_ a MesoNet model, you will get a config file called `mesonet_train_config.yaml`. Here's a guide to the parameters you can change in that file:
+
+`git_repo_base` (automatically determined): The automatically determined location of your MesoNet git repository, which is necessary to access the U-net and DLC models that we provide and is the default save location for the U-net models that you train. Do not change this path manually unless you're moving the git repository around after creating this config file (the repository will automatically be located each time you generate this config file).
+
+`epochs` (default: `60`): The number of epochs for which the model will be trained. You may wish to reduce this number if you're updating an existing model.
+
+`input_file` (no default): The full path to the folder containing your input brain images and corresponding binary masks delineating the borders of the brain region for each image. The brain images themselves must be in a subfolder of `input_file` called `images`; the masks must be in a subfolder called `label`. This must be specified as an argument to `mesonet.config_project` when you create this config file, but you can change the path here at any time.
+
+`log_folder` (no default): The folder to which logging data should be output (and where this config file will be saved).
+
+`model_name` (default: `my_unet.hdf5`): The name for the model that you are going to train (must include `.hdf5` extension!)
+
+`steps_per_epoch` (default: `300`): The number of steps per training epoch. Influences the pace at which the model is trained.
