@@ -4,6 +4,8 @@ If you're using the [command line](https://github.com/bf777/MesoNet/wiki/Quick-S
 
 `config` (default: `dlc/config.yaml`): The location (within the MesoNet repository) of a DeepLabCut config file that references the landmark alignment model that we provide with MesoNet. Don't change this unless you have your own DeepLabCut model for identifying cortical landmarks that you would like to use instead.
 
+`git_repo_base` (no default): The automatically determined location of your MesoNet git repository, which is necessary to access the U-net and DLC models that we provide. Do not change this path manually unless you're moving the git repository around after creating this config file (the repository will automatically be located each time you generate this config file).
+
 `input_file` (no default): The full path to the folder containing your input brain images. This must be specified as an argument to `mesonet.config_project` when you create this config file, but you can change the path here at any time.
 
 `mat_save` (default: `True`): Choose whether or not to export each predicted cortical region, each region's centrepoint, and the overall region of the brain to a .mat file (`True` = output .mat files, `False` = don't output .mat files).
@@ -15,5 +17,7 @@ If you're using the [command line](https://github.com/bf777/MesoNet/wiki/Quick-S
 `output_file` (no default): The full path to the folder to which you'd like to save all of the outputs of your MesoNet analyses. This must be specified as an argument to `mesonet.config_project` when you create this config file, but you can change the path here at any time.
 
 `sensory_match` (default: `False`): If `True`, MesoNet will attempt to align your brain images using peaks of sensory activation on sensory maps that you provide in a folder named `sensory` inside your input images folder. If you do not have such images, keep this value as `False`.
+
+`sensory_path` (no default): The full path to the folder containing the functional images optionally used for further aligning each input brain image. Ensure that this folder contains one folder for each input brain image, with three sensory images from that particular brain in each subfolder.
 
 `threshold` (default: 0.0001): Adjusts the sensitivity of the algorithm used to define individual brain regions from the brain atlas. **NOTE:** Changing this number may significantly change the quality of the brain region predictions; only change it if your brain images are not being segmented properly! In general, increasing this number causes each brain region contour to be smaller (less like the brain atlas); decreasing this number causes each brain region contour to be larger (more like the brain atlas).
