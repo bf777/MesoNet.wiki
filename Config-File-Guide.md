@@ -1,4 +1,8 @@
-If you're using the [command line](https://github.com/bf777/MesoNet/wiki/Quick-Start-Guide#command-line-interface-method) to run MesoNet, you will generate a configuration file containing various parameters that can be adjusted to customize your MesoNet analysis. Here's a guide to the parameters you can change in that file:
+If you're using the [command line](https://github.com/bf777/MesoNet/wiki/Quick-Start-Guide#command-line-interface-method) to run MesoNet, you will generate a configuration file containing various parameters that can be adjusted to customize your MesoNet analysis.
+
+### Testing config file
+
+When you are _testing_ a MesoNet model, you will get a config file called `mesonet_test_config.yaml`. Here's a guide to the parameters you can change in that file:
 
 `atlas` (default: `False`): Set to `True` to just predict the four cortical landmarks on your brain images, and not segment your brain images by region. Upon running `mesonet.predict_dlc(config_file)`, MesoNet will output your brain images labelled with these landmarks as well as a file with the coordinates of these landmarks. Set to `False` to carry out the full brain image segmentation workflow.
 
@@ -21,3 +25,7 @@ If you're using the [command line](https://github.com/bf777/MesoNet/wiki/Quick-S
 `sensory_path` (no default): The full path to the folder containing the functional images optionally used for further aligning each input brain image. Ensure that this folder contains one folder for each input brain image, with three sensory images from that particular brain in each subfolder.
 
 `threshold` (default: 0.0001): Adjusts the sensitivity of the algorithm used to define individual brain regions from the brain atlas. **NOTE:** Changing this number may significantly change the quality of the brain region predictions; only change it if your brain images are not being segmented properly! In general, increasing this number causes each brain region contour to be smaller (less like the brain atlas); decreasing this number causes each brain region contour to be larger (more like the brain atlas).
+
+### Training config file
+
+When you are _training_ a MesoNet model, you will get a config file called `mesonet_train_config.yaml`. Here's a guide to the parameters you can change in that file:
