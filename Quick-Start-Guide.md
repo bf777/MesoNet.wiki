@@ -32,9 +32,10 @@ You should see a screen like this:
 
 4. Next to "Input folder" at the top of the screen, click "Browse..." and select a folder containing your brain images, which should be in the format outlined above in the Preparation section. Don't be alarmed if nothing appears in the directory - if you have images matching these criteria in the directory, they will appear in the GUI!
 5. Next to "Save folder" at the top of the screen, click "Browse..." and select (or create) an empty folder to which you want to save your analyses. After you've selected the folder, you should see a screen that looks like this:
-6. For "DLC config folder", if you are using your own DeepLabCut model to identify anatomical landmarks on the mouse cortex, locate the config.yaml file for that model here. Otherwise, the system will use a default model included with MesoNet (at the path shown in the box at "DLC config folder" when you start up MesoNet).
 
 ![The screen that appears after selecting a save folder](https://github.com/bf777/MesoNet/blob/master/img/step2_APR29.PNG)
+
+6. For "DLC config folder", if you are using your own DeepLabCut model to identify anatomical landmarks on the mouse cortex, locate the config.yaml file for that model here. Otherwise, the system will use a default model included with MesoNet (at the path shown in the box at "DLC config folder" when you start up MesoNet).
 
 You can now use the arrow buttons at the bottom of the screen, or the left and right arrow keys on your keyboard, to browse through all of the images that MesoNet will analyze.
 
