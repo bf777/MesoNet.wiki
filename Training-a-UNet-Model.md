@@ -8,6 +8,12 @@ As with the testing interface, MesoNet can be used in one of two ways:
 
 Let's go through how you can use each method to train a model to automatically segment a cortical image by region.
 
+## Basic procedure
+### U-Net
+The U-Net model will locate the edges of the cortex visible in the brain image. As such, in order to train this model, you will need to pair each input brain image with a drawing where the cortex is white and everything outside the cortex is black. Our GUI provides you with an interface to create and save these drawings alongside the original input brain images.
+### DeepLabCut
+The DeepLabCut model will locate four common anatomical landmarks (left and right cortical sutures, bregma, and lambda) based on your labelling these landmarks in a set of brain images. Our GUI helps you prepare the DeepLabCut project, guides you into DeepLabCut's labelling GUI, and trains the DeepLabCut model based on these labels.
+
 ## Preparation
 For best results, make sure that all of your brain images are 512x512 and in .png format; you can resize multiple images at once using [ImageJ](https://imagej.nih.gov/ij/download.html) and its [Scale](https://imagejdocu.tudor.lu/gui/image/scale) function. Rename them so that they are sequentially named starting from 0 (e.g. 0.png, 1.png, 2.png, ...). (If you haven't resized your images, MesoNet will resize them to 512x512 for you). Lastly, place all of your brain images in a single directory with no other images in it.
 
@@ -35,3 +41,4 @@ You should see a screen like this:
 5. Next to "Save folder" at the top of the screen, click "Browse..." and select (or create) an empty folder to which you want to save your brain images and masks for training the model.
 6. Next to "Log folder" at the top of the screen, click "Browse..." and select (or create) an empty folder to which you want to record the output data from the U-net model.
 7. Next to "DLC folder" at the top of the screen, click "Browse..." and select (or create) an empty folder to which you want to save the DeepLabCut project.
+8. Turn your attention to the brain image. In order to train a 
