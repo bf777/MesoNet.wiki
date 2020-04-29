@@ -29,8 +29,7 @@ mesonet.gui_start('train')
 
 You should see a screen like this:
 
-![The screen that appears when you start MesoNet's training interface]
-(https://github.com/bf777/MesoNet/blob/master/img/train_APR29.PNG)
+![The screen that appears when you start MesoNet's training interface](https://github.com/bf777/MesoNet/blob/master/img/train_APR29.PNG)
 
 4. Next to "Input folder" at the top of the screen, click "Browse..." and select a folder containing your brain images, which should be in the format outlined above in the Preparation section. Don't be alarmed if nothing appears in the directory - if you have images matching these criteria in the directory, they will appear in the GUI!
 5. Next to "Save folder" at the top of the screen, click "Browse..." and select (or create) an empty folder to which you want to save your brain images and masks for training the model.
