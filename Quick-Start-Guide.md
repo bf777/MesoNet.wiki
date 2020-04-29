@@ -104,7 +104,7 @@ to generate the segmented brain regions! These will be saved in the `output_over
 ### In brief:
 * Save brain images as outlined in [Preparation](#preparation)
 ```
-conda activate [your DeepLabCut environment, e.g. dlc-windowsGPU]
+activate [your DeepLabCut environment, e.g. DLC-GPU]
 ```
 ```
 ipython
