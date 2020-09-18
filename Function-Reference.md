@@ -61,11 +61,17 @@ Generates a config file (mesonet_train_config.yaml or mesonet_test_config.yaml, 
 
 This function returns `config_file`: The path to the config_file. If you run this function as config_file = config_project(...) then  you can directly get the config file path to be used later.
 
+
+***
+
 ```
 mesonet.predict_regions(config_file)
 ```
 
 **Parameters:**
+
+***
+
 
 ```
 mesonet.predict_dlc(config_file)
