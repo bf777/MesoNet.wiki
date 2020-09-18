@@ -27,7 +27,7 @@ Generates a config file (mesonet_train_config.yaml or mesonet_test_config.yaml, 
 
 `output_dir`: The directory containing the output files .
 
-`mode`: If train, generates a config file for training; if test, generates a config file for applying  the model.
+`mode`: If 'train', generates a config file for training; if 'test', generates a config file for applying  the model.
 
 `model_name`: (optional) Set a new name for the unet model to be trained. Default is 'unet.hdf5' .
 
