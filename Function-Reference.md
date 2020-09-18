@@ -3,11 +3,13 @@
 The following is the documentation for the functions that are accessible through MesoNet's command line interface. 
 
 ## GUI tools
-```mesonet.gui_start(gui_type='test')```
+```
+mesonet.gui_start(gui_type='test')
+```
 
 Starts the MesoNet gui.
 
-Parameters:
+**Parameters**:
 
 `gui_type` (string): Default is 'test'. If 'test', opens the GUI for applying existing U-Net and DeepLabCut models to register and segment a set of brain images. If 'train', opens the GUI for training a new U-Net model (for automatically identifying the borders of the cortex in a brain image) and DeepLabCut model (for automatically identifying cortical landmarks for brain atlas - brain registration).
 
@@ -19,7 +21,7 @@ mesonet.config_project(input_dir, output_dir, mode, model_name='unet.hdf5', conf
 
 Generates a config file (mesonet_train_config.yaml or mesonet_test_config.yaml, depending on whether you are applying an existing model or training a new one).
 
-Parameters:
+**Parameters**:
 
 `input_dir`: The directory containing the input brain images.
 
