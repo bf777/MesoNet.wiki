@@ -26,6 +26,37 @@ When you are _testing_ a MesoNet model, you will get a config file called `meson
 
 `threshold` (default: `0.0001`): Adjusts the sensitivity of the algorithm used to define individual brain regions from the brain atlas. **NOTE:** Changing this number may significantly change the quality of the brain region predictions; only change it if your brain images are not being segmented properly! In general, increasing this number causes each brain region contour to be smaller (less like the brain atlas); decreasing this number causes each brain region contour to be larger (more like the brain atlas).
 
+`olfactory_check`: If True, draws olfactory bulb contours on the brain image. 
+
+`use_unet`: Choose whether or not to identify the borders of the cortex using a U-net model. 
+
+`atlas_to_brain_align`: If True, registers the atlas to each brain image. If False, registers each brain image to the atlas. 
+
+`plot_landmarks`: If True, plots DeepLabCut landmarks (large circles) and original alignment landmarks (small  circles) on final brain image. `align_once`: if True, carries out all alignments based on the alignment of the first atlas and brain. This can save time if you have many frames of the same brain with a fixed camera position. 
+
+`model`: The location (within the MesoNet repository) of a U-net model to be used for finding the boundaries  of the brain region (as the default model does), or (if you have a specially trained model for this purpose) segmenting the entire brain into regions without the need for atlas alignment. Only choose another model if you have  another model that you would like to use for segmenting the brain. 
+
+`git_repo_base` (automatically determined): The automatically determined location of your MesoNet git repository, which is necessary to access the U-net and DLC models that we provide and is the default save location for the U-net models that you train. Do not change this path manually unless you're moving the git repository around after creating this config file (the repository will automatically be located each time you generate this config file).
+
+`region_labels`: If True, MesoNet will attempt to label each brain region according to the Allen Institute's Mouse Brain Atlas. Otherwise, MesoNet will label each region with a number. Please note that this feature is  experimental! 
+
+`landmark_arr`: The default number and order of landmarks to be used for the full alignment of a standard brain atlas to a brain image. Change what is contained in this list to change the landmarks used. When the default DeepLabCut model with nine landmarks, the landmarks are:
+* 0: Left cortical suture on cortex
+* 1: Top-left corner of cortex
+* 2: Bottom-right corner of left hemisphere of cortex
+* 3: Top-most point of midline of cortex
+* 4: Bregma (centre point of cortex)
+* 5: Lambda (lower centre point of cortex)
+* 6: Right cortical suture on cortex
+* 7: Top-right corner of cortex
+* 8: Bottom-left corner of right hemisphere of cortex
+
+`align_once`: If True, aligns all brains based on the alignment for the first brain. This can save time if all brain images in a sequence of images are of the same animal and have the same orientation and zoom.
+
+`steps_per_epoch`: During U-Net training, the number of steps that the model will take per epoch. Defaults to  300 steps per epoch. 
+
+`epochs`: During U-Net training, the number of epochs for which the model will run. Defaults to 60 epochs (set  lower for online learning, e.g. if augmenting existing model).
+
 ### Training config file
 
 When you are _training_ a MesoNet model, you will get a config file called `mesonet_train_config.yaml`. Here's a guide to the parameters you can change in that file:
@@ -41,3 +72,5 @@ When you are _training_ a MesoNet model, you will get a config file called `meso
 `model_name` (default: `my_unet.hdf5`): The name for the model that you are going to train (must include `.hdf5` extension!)
 
 `steps_per_epoch` (default: `300`): The number of steps per training epoch. Influences the pace at which the model is trained.
+
+`bodyparts` (default: ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I']): The names and numbers of landmarks (bodyparts in DeepLabCut) to label in the DeepLabCut model.
