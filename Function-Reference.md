@@ -67,14 +67,19 @@ This function returns `config_file`: The path to the config_file. If you run thi
 ```
 mesonet.predict_regions(config_file)
 ```
+Segments brain regions using a U-net model, based on parameters supplied in a .yaml configuration file.
 
-**Parameters:**
+**Parameters**:
 
+Please see the [Config File Guide](https://github.com/bf777/MesoNet/wiki/Config-File-Guide) for a full list of parameters that can be supplied in the .yaml configuration file.
 ***
 
 
 ```
 mesonet.predict_dlc(config_file)
 ```
+Predicts the locations of cortical landmarks on the brain, then uses these cortical landmarks (and, optionally, the U-net model) to register a standard brain atlas to the brain image (or brain image to atlas).
 
-**Parameters**
+**Parameters**:
+
+Please see the [Config File Guide](https://github.com/bf777/MesoNet/wiki/Config-File-Guide) for a full list of parameters that can be supplied in the .yaml configuration file.
