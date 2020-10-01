@@ -11,6 +11,8 @@ Let's go through how you can use each method to predict and export brain regions
 ## Preparation
 For best results, make sure that all of your brain images are 512x512 and in .png format; you can resize multiple images at once using [ImageJ](https://imagej.nih.gov/ij/download.html) and its [Scale](https://imagejdocu.tudor.lu/gui/image/scale) function. Rename them so that they are sequentially named starting from 0 (e.g. 0.png, 1.png, 2.png, ...). (If you haven't resized your images, MesoNet will resize them to 512x512 for you). Lastly, place all of your brain images in a single directory with no other images in it.
 
+Alternatively, you can analyze an image stack in .tif format. Simply place the .tif image stack in an otherwise empty folder, and MesoNet will analyze all images in the stack.
+
 The GUI method is outlined right below; you can also [skip to the command line method](#command-line-interface-method) if you prefer to work in a coding environment.
 
 ***
@@ -30,7 +32,7 @@ You should see a screen like this:
 
 ![The screen that appears when you start MesoNet](https://github.com/bf777/MesoNet/blob/master/img/step1_SEP30.PNG)
 
-4. Next to "Input folder" at the top of the screen, click "Browse..." and select a folder containing your brain images, which should be in the format outlined above in the Preparation section. Don't be alarmed if nothing appears in the directory - if you have images matching these criteria in the directory, they will appear in the GUI!
+4. Next to "Input folder" at the top of the screen, click "Browse..." and select a folder containing your brain images (or single .tif image stack), which should be in the format outlined above in the Preparation section. Don't be alarmed if nothing appears in the directory - if you have images matching these criteria in the directory, they will appear in the GUI!
 5. Next to "Save folder" at the top of the screen, click "Browse..." and select (or create) an empty folder to which you want to save your analyses. After you've selected the folder, you should see a screen that looks like this:
 
 ![The screen that appears after selecting a save folder](https://github.com/bf777/MesoNet/blob/master/img/step2_SEP30.PNG)
@@ -42,8 +44,14 @@ You can now use the arrow buttons at the bottom of the screen, or the left and r
 7. Now you can configure the settings on the right side of the screen:
 * Select the U-Net model that you want to use to find the edges of the cortex (important if you've trained more than one model!) If you're looking for a model and can't find it here, check the `models` folder in the MesoNet git repository and ensure that your desired .hdf5 model is there.
 * Select "Save predicted regions as .mat files" if you want to export each brain region as a region of interest (ROI) as a MATLAB (.mat) file. Select this if you have a workflow that involves detecting activity in specific brain regions through MATLAB or Octave (e.g. overlaying an ROI on functional brain imaging to identify activity in a specific brain region).
+* Select "Use U-net for alignment" if you have a U-net model selected from the list above and you wish to constrain the aligned atlas to within the borders of the visible cortex.
+* Select "Draw olfactory bulbs" if the olfactory bulbs are visible in all images.
+* Select "Align atlas to brain" if you wish to register a standardized atlas to the brain images. Uncheck this option if, instead, you wish to normalize and align the brain images to a stationary standardized atlas. The latter approach may allow the brain regions to be identified in a more consistent manner, but requires transformation back to the native space of the brain for follow-up analyses if you do not want to work in normalized space. 
 * Select "Align using sensory map" *only* if you have images of functional activity in the brain, and a set of coordinates for peaks of functional activity overlaid on a brain atlas that corresponds to these images. This will allow you to use your functional activity data to potentially improve the quality of the brain region predictions. If you have such images, create a folder with one subfolder for each brain image you plan to analyze. For example, if you're analyzing images 0, 1, 2, 3, ... create subfolders 0, 1, 2, 3, ... Within each subfolder, place three images of functional activity for that specific brain. The peaks of functional activity in each image should ideally represent regions that are consistently activated given a specific activity (e.g. whisker stimulation). Make sure to locate the folder containing your sensory map subfolders under "Sensory map folder".
-* Select "Get boundaries of brain using U-net" to use our pre-trained U-net model to predict the outline of the brain in your brain image; this generates a grayscale mask with the brain in white and surrounding regions in black or gray. The GUI will look something like this:
+* Select "Plot DLC landmarks on final image" to plot the anatomical landmarks as predicted by DeepLabCut as *large* circles, and the the landmarks on the aligned atlas as *small circles*. For best results, points of corresponding colour should be as close to each other as possible.
+* Select "Align based on first brain image only" to only calculate a transformation (brain-to-atlas or atlas-to-brain) based on the first brain image only (as opposed to individually for each brain image). This can save time if all of your brain images are from the same animal and are perfectly aligned.
+* The remaining nine check-boxes allow you to select the anatomical landmarks to be used in the alignment. You can align with as few as two landmarks or as many as nine landmarks; the default (from the included, default DeepLabCut model) is nine landmarks.
+
 * When you've defined your input images, a save folder, and U-net model (and optionally a set of sensory maps), click "Predict brain regions using landmarks". Select this option to automatically predict brain regions in all of your brain images. After running this step (which may take several minutes depending on your processor speed), the GUI will look something like this:
 
 ![The screen that appears after running "Predict brain regions using landmarks"](https://github.com/bf777/MesoNet/blob/master/img/output_SEP30.PNG)
