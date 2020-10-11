@@ -28,6 +28,8 @@ activate DLC-GPU
 import mesonet
 mesonet.gui_start()
 ```
+**NOTE**: Running the GUI using the above command will automatically search for your MesoNet git repository so that it can access necessary non-Python files (e.g. masks, U-Net models, etc.). On some computers (especially Linux) this process can take a long time. If you are experiencing very long (>1 min) load times when starting the GUI, you can manually define the git repository by adding the command `git_repo=path/to/repo`, where `path/to/repo` is the full path to the top level of your MesoNet git repository (i.e. the folder containing `mesonet`, `setup.py`, etc. You can change the git repository used at any time from within the GUI as well with the git repository browse button.
+
 You should see a screen like this:
 
 ![The screen that appears when you start MesoNet](https://github.com/bf777/MesoNet/blob/master/img/step1_SEP30.PNG)
