@@ -9,7 +9,7 @@ MesoNet can be used in one of two ways:
 Let's go through how you can use each method to predict and export brain regions:
 
 ## Preparation
-For best results, make sure that all of your brain images are 512x512 and in .png format; you can resize multiple images at once using [ImageJ](https://imagej.nih.gov/ij/download.html) and its [Scale](https://imagejdocu.tudor.lu/gui/image/scale) function. Rename them so that they are sequentially named starting from 0 (e.g. 0.png, 1.png, 2.png, ...). (If you haven't resized your images, MesoNet will resize them to 512x512 for you). Lastly, place all of your brain images in a single directory with no other images in it.
+For best results, make sure that all of your brain images are 512x512, 8-bit, and in .png format; you can resize multiple images at once and change their bit depth using [ImageJ](https://imagej.nih.gov/ij/download.html) and its [Scale](https://imagejdocu.tudor.lu/gui/image/scale) and [Type](https://imagej.nih.gov/ij/docs/menus/image.html) functions. (If you haven't resized your images, MesoNet will try to resize them to 512x512 for you). Lastly, place all of your brain images in a single directory with no other images in it.
 
 Alternatively, you can analyze an image stack in .tif format. Simply place the .tif image stack in an otherwise empty folder, and MesoNet will analyze all images in the stack.
 
