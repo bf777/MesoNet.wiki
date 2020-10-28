@@ -18,6 +18,32 @@ The GUI method is outlined right below; you can also [skip to the command line m
 ***
 
 ## Graphical User Interface (GUI) method
+
+### Quick usage reference:
+
+1. 
+```
+activate DLC-GPU
+```
+2.
+```
+ipython
+```
+3.
+```
+import mesonet
+mesonet.gui_start()
+```
+4. Input folder: select input images
+5. OPTIONAL: Inspect images using arrow keys/buttons
+6. Output folder: select folder to which you'll output images
+7. Select U-net model to use in list on right
+8. OPTIONAL: Select options and landmarks to use
+9. Click "Predict brain regions using landmarks"
+10. Check outputs (segmented brain image in GUI, other outputs in selected output folder)
+
+### Complete guide:
+
 1. If you haven't already done so, open your favourite command line application (e.g. Terminal on Mac or Linux, or Command Prompt on Windows) and activate the DeepLabCut environment for your computer by typing `activate` followed by the name of the DeepLabCut environment that you installed (based on [the instructions given here](https://github.com/AlexEMG/DeepLabCut/blob/master/conda-environments/README.md)). For example, you might type:
 ```
 activate DLC-GPU
@@ -83,45 +109,7 @@ You can now use the arrow buttons at the bottom of the screen, or the left and r
 
 If you want to have more control over the parameters of MesoNet's analysis, or simply feel more comfortable working with a bit of IPython, then we also offer a straightforward command line interface.
 
-1. If you haven't already done so, open your favourite command line application (e.g. Terminal on Mac or Linux, or Command Prompt on Windows) and activate the DeepLabCut environment for your computer by typing `activate` followed by the name of the DeepLabCut environment that you installed (based on [the instructions given here](https://github.com/AlexEMG/DeepLabCut/blob/master/conda-environments/README.md)). For example, you might type:
-```
-activate DLC-GPU
-```
-2. Type `ipython` to enter the IPython interpreter, then import the MesoNet package by typing `import mesonet`.
-3. First, we need to define the folder containing your input brain images:
-```
-input_file = 'path/to/input/folder'
-```
-where path/to/input/folder is the folder containing your input images (make sure they're in the format discussed above in [Preparation](#preparation)). If you're on Windows, make sure to add an r before the first single quote (e.g. `r'C:\...'`).
-4. Now, define the folder to which you'll save the output brain images:
-```
-output_file = 'path/to/input/folder'
-```
-5. MesoNet's command line interface works using configuration files that define - and allow you to customize - settings for each analysis. To generate a config file for your analysis, run:
-```
-config_file = mesonet.config_project(input_file, output_file, 'test')
-```
-The 'test' command indicates that this config file will be used to apply an existing model to predict brain regions. We'll be adding the ability to train a new brain region segmentation model through this method soon! This step will generate a config file in the `output_file` directory (i.e. save directory) that you defined. You can open this file (`mesonet_test_config.yaml`) with any text editor; the details of its parameters can be found [here](https://github.com/bf777/MesoNet/wiki/Config-File-Guide).
-
-If you didn't type 'config_file =' before the command above, define the path to this config file by running:
-```
-config_file = 'path/to/config/file'
-```
-where 'path/to/config/file' is the full path to the config file in your save directory.
-
-6. The analysis itself runs in two steps. Firstly, to generate the masks of the brain's outline to be used in the second stage of the analysis, run:
-```
-mesonet.predict_regions(config_file)
-```
-After running this step, you may wish to look at your save folder. It will now have a couple of new folders, one of which is called `output_mask`. This folder contains the masks of the brain's outline.
-
-7. Lastly, run:
-```
-mesonet.predict_dlc(config_file)
-```
-to generate the segmented brain regions! These will be saved in the `output_overlay` folder in your save folder.
-
-### In brief:
+### Quick usage reference:
 * Save brain images as outlined in [Preparation](#preparation)
 ```
 activate [your DeepLabCut environment, e.g. DLC-GPU]
@@ -161,6 +149,46 @@ mesonet.predict_regions(config_file)
 ```
 mesonet.predict_dlc(config_file)
 ```
+
+### Complete guide:
+
+1. If you haven't already done so, open your favourite command line application (e.g. Terminal on Mac or Linux, or Command Prompt on Windows) and activate the DeepLabCut environment for your computer by typing `activate` followed by the name of the DeepLabCut environment that you installed (based on [the instructions given here](https://github.com/AlexEMG/DeepLabCut/blob/master/conda-environments/README.md)). For example, you might type:
+```
+activate DLC-GPU
+```
+2. Type `ipython` to enter the IPython interpreter, then import the MesoNet package by typing `import mesonet`.
+3. First, we need to define the folder containing your input brain images:
+```
+input_file = 'path/to/input/folder'
+```
+where path/to/input/folder is the folder containing your input images (make sure they're in the format discussed above in [Preparation](#preparation)). If you're on Windows, make sure to add an r before the first single quote (e.g. `r'C:\...'`).
+4. Now, define the folder to which you'll save the output brain images:
+```
+output_file = 'path/to/input/folder'
+```
+5. MesoNet's command line interface works using configuration files that define - and allow you to customize - settings for each analysis. To generate a config file for your analysis, run:
+```
+config_file = mesonet.config_project(input_file, output_file, 'test')
+```
+The 'test' command indicates that this config file will be used to apply an existing model to predict brain regions. We'll be adding the ability to train a new brain region segmentation model through this method soon! This step will generate a config file in the `output_file` directory (i.e. save directory) that you defined. You can open this file (`mesonet_test_config.yaml`) with any text editor; the details of its parameters can be found [here](https://github.com/bf777/MesoNet/wiki/Config-File-Guide).
+
+If you didn't type 'config_file =' before the command above, define the path to this config file by running:
+```
+config_file = 'path/to/config/file'
+```
+where 'path/to/config/file' is the full path to the config file in your save directory.
+
+6. The analysis itself runs in two steps. Firstly, to generate the masks of the brain's outline to be used in the second stage of the analysis, run:
+```
+mesonet.predict_regions(config_file)
+```
+After running this step, you may wish to look at your save folder. It will now have a couple of new folders, one of which is called `output_mask`. This folder contains the masks of the brain's outline.
+
+7. Lastly, run:
+```
+mesonet.predict_dlc(config_file)
+```
+to generate the segmented brain regions! These will be saved in the `output_overlay` folder in your save folder.
 
 
 
