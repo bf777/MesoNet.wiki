@@ -52,7 +52,16 @@ You can now use the arrow buttons at the bottom of the screen, or the left and r
 * Select "Align using sensory map" *only* if you have images of functional activity in the brain, and a set of coordinates for peaks of functional activity overlaid on a brain atlas that corresponds to these images. This will allow you to use your functional activity data to potentially improve the quality of the brain region predictions. If you have such images, create a folder with one subfolder for each brain image you plan to analyze. For example, if you're analyzing images 0, 1, 2, 3, ... create subfolders 0, 1, 2, 3, ... Within each subfolder, place three images of functional activity for that specific brain. The peaks of functional activity in each image should ideally represent regions that are consistently activated given a specific activity (e.g. whisker stimulation). Make sure to locate the folder containing your sensory map subfolders under "Sensory map folder".
 * Select "Plot DLC landmarks on final image" to plot the anatomical landmarks as predicted by DeepLabCut as *large* circles, and the the landmarks on the aligned atlas as *small circles*. For best results, points of corresponding colour should be as close to each other as possible.
 * Select "Align based on first brain image only" to only calculate a transformation (brain-to-atlas or atlas-to-brain) based on the first brain image only (as opposed to individually for each brain image). This can save time if all of your brain images are from the same animal and are perfectly aligned.
-* The remaining nine check-boxes allow you to select the anatomical landmarks to be used in the alignment. You can align with as few as two landmarks or as many as nine landmarks; the default (from the included, default DeepLabCut model) is nine landmarks.
+* The remaining nine check-boxes allow you to select the anatomical landmarks to be used in the alignment. You can align with as few as two landmarks or as many as nine landmarks; the default (from the included, default DeepLabCut model) is nine landmarks, which are as follows (with stereotaxic coordinates relative to bregma, in mm):
+1. **Left:** Anterolateral tip of the left parietal bone (-2.83, -1.99).
+2. **Top left:** Left frontal pole (-1.66, -3.09).
+3. **Bottom left:** Posterior tip of the left retrosplenial region (-0.77, 3.64).
+4. **Top centre:** Cross point between the median line and the line which connects the left and right frontal pole (0, -3.09).
+5. **Bregma** (0, 0).
+6. **Lambda:** Anterior tip of the interparietal bone (0, 3.16).
+7. **Right:** Anterolateral tip of the right parietal bone (2.83, -1.99).
+8. **Top right:** Right frontal pole (1.66, -3.09).
+9. **Bottom right:** Posterior tip of the right retrosplenial region (0.77, 3.64).
 
 * When you've defined your input images, a save folder, and U-net model (and optionally a set of sensory maps), click "Predict brain regions using landmarks". Select this option to automatically predict brain regions in all of your brain images. After running this step (which may take several minutes depending on your processor speed), the GUI will look something like this:
 
