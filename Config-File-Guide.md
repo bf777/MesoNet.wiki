@@ -8,13 +8,13 @@ When you are _testing_ a MesoNet model, you will get a config file called `meson
 
 `config` (default: `dlc/config.yaml`): The location (within the MesoNet repository) of a DeepLabCut config file that references the landmark alignment model that we provide with MesoNet. Don't change this unless you have your own DeepLabCut model for identifying cortical landmarks that you would like to use instead.
 
-`git_repo_base` (automatically determined): The automatically determined location of your MesoNet git repository, which is necessary to access the U-net and DLC models that we provide. Do not change this path manually unless you're moving the git repository around after creating this config file (the repository will automatically be located each time you generate this config file).
+`git_repo_base` (automatically determined): The automatically determined location of your MesoNet git repository, which is necessary to access the U-Net and DLC models that we provide. Do not change this path manually unless you're moving the git repository around after creating this config file (the repository will automatically be located each time you generate this config file).
 
 `input_file` (no default): The full path to the folder containing your input brain images. This must be specified as an argument to `mesonet.config_project` when you create this config file, but you can change the path here at any time.
 
 `mat_save` (default: `True`): Choose whether or not to export each predicted cortical region, each region's centrepoint, and the overall region of the brain to a .mat file (`True` = output .mat files, `False` = don't output .mat files).
 
-`model` (default: `models/unet_bundary.hdf5`): The location (within the MesoNet repository) of a U-net model to be used for finding the boundaries of the brain region (as the default model does), or (if you have a specially trained model for this purpose) segmenting the entire brain into regions without the need for atlas alignment. Only choose another model if you have another model that you would like to use for segmenting the brain.
+`model` (default: `models/unet_bundary.hdf5`): The location (within the MesoNet repository) of a U-Net model to be used for finding the boundaries of the brain region (as the default model does), or (if you have a specially trained model for this purpose) segmenting the entire brain into regions without the need for atlas alignment. Only choose another model if you have another model that you would like to use for segmenting the brain.
 
 `num_images` (automatically determined from `input_file`): The number of brain images in the folder. Only change this if you add or remove images from the folder after generating this config file but before starting your analysis (in particular, it's not a good idea to change this number after running `mesonet.predict_regions(config_file)` as it can cause the code to break).
 
@@ -28,15 +28,15 @@ When you are _testing_ a MesoNet model, you will get a config file called `meson
 
 `olfactory_check`: If True, draws olfactory bulb contours on the brain image. 
 
-`use_unet`: Choose whether or not to identify the borders of the cortex using a U-net model. 
+`use_unet`: Choose whether or not to identify the borders of the cortex using a U-Net model. 
 
 `atlas_to_brain_align`: If True, registers the atlas to each brain image. If False, registers each brain image to the atlas. 
 
 `plot_landmarks`: If True, plots DeepLabCut landmarks (large circles) and original alignment landmarks (small  circles) on final brain image. `align_once`: if True, carries out all alignments based on the alignment of the first atlas and brain. This can save time if you have many frames of the same brain with a fixed camera position. 
 
-`model`: The location (within the MesoNet repository) of a U-net model to be used for finding the boundaries  of the brain region (as the default model does), or (if you have a specially trained model for this purpose) segmenting the entire brain into regions without the need for atlas alignment. Only choose another model if you have  another model that you would like to use for segmenting the brain. 
+`model`: The location (within the MesoNet repository) of a U-Net model to be used for finding the boundaries  of the brain region (as the default model does), or (if you have a specially trained model for this purpose) segmenting the entire brain into regions without the need for atlas alignment. Only choose another model if you have  another model that you would like to use for segmenting the brain. 
 
-`git_repo_base` (automatically determined): The automatically determined location of your MesoNet git repository, which is necessary to access the U-net and DLC models that we provide and is the default save location for the U-net models that you train. Do not change this path manually unless you're moving the git repository around after creating this config file (the repository will automatically be located each time you generate this config file).
+`git_repo_base` (automatically determined): The automatically determined location of your MesoNet git repository, which is necessary to access the U-Net and DLC models that we provide and is the default save location for the U-Net models that you train. Do not change this path manually unless you're moving the git repository around after creating this config file (the repository will automatically be located each time you generate this config file).
 
 `region_labels`: If True, MesoNet will attempt to label each brain region according to the Allen Institute's Mouse Brain Atlas. Otherwise, MesoNet will label each region with a number. Please note that this feature is  experimental! 
 
@@ -61,7 +61,7 @@ When you are _testing_ a MesoNet model, you will get a config file called `meson
 
 When you are _training_ a MesoNet model, you will get a config file called `mesonet_train_config.yaml`. Here's a guide to the parameters you can change in that file:
 
-`git_repo_base` (automatically determined): The automatically determined location of your MesoNet git repository, which is necessary to access the U-net and DLC models that we provide and is the default save location for the U-net models that you train. Do not change this path manually unless you're moving the git repository around after creating this config file (the repository will automatically be located each time you generate this config file).
+`git_repo_base` (automatically determined): The automatically determined location of your MesoNet git repository, which is necessary to access the U-Net and DLC models that we provide and is the default save location for the U-Net models that you train. Do not change this path manually unless you're moving the git repository around after creating this config file (the repository will automatically be located each time you generate this config file).
 
 `epochs` (default: `60`): The number of epochs for which the model will be trained. You may wish to reduce this number if you're updating an existing model.
 
