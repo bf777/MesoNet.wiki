@@ -41,15 +41,15 @@ When you are _testing_ a MesoNet model, you will get a config file called `meson
 `region_labels`: If True, MesoNet will attempt to label each brain region according to the Allen Institute's Mouse Brain Atlas. Otherwise, MesoNet will label each region with a number. Please note that this feature is  experimental! 
 
 `landmark_arr`: The default number and order of landmarks to be used for the full alignment of a standard brain atlas to a brain image. Change what is contained in this list to change the landmarks used. When the default DeepLabCut model with nine landmarks, the landmarks are:
-* 0: Left cortical suture on cortex
-* 1: Top-left corner of cortex
-* 2: Bottom-right corner of left hemisphere of cortex
-* 3: Top-most point of midline of cortex
-* 4: Bregma (centre point of cortex)
-* 5: Lambda (lower centre point of cortex)
-* 6: Right cortical suture on cortex
-* 7: Top-right corner of cortex
-* 8: Bottom-left corner of right hemisphere of cortex
+*	0: Anterolateral tip of the left parietal bone.
+*	1: Left frontal pole.
+*	2: Posterior tip of the left retrosplenial region.
+*	3: Cross point between the median line and the line which connects the left and right frontal pole.
+*	4: Bregma (centre point of cortex)
+*	5: Anterior tip of the interparietal bone.
+*	6: Anterolateral tip of the right parietal bone.
+*	7: Right frontal pole.
+*	8: Posterior tip of the right retrosplenial region.
 
 `align_once`: If True, aligns all brains based on the alignment for the first brain. This can save time if all brain images in a sequence of images are of the same animal and have the same orientation and zoom.
 
