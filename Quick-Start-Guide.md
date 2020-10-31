@@ -9,7 +9,7 @@ MesoNet can be used in one of two ways:
 Let's go through how you can use each method to predict and export brain regions:
 
 ## Preparation
-For best results, make sure that all of your brain images are 512x512, 8-bit, and in .png format; you can resize multiple images at once and change their bit depth using [ImageJ](https://imagej.nih.gov/ij/download.html) and its [Scale](https://imagejdocu.tudor.lu/gui/image/scale) and [Type](https://imagej.nih.gov/ij/docs/menus/image.html) functions. (If you haven't resized your images, MesoNet will try to resize them to 512x512 for you). Lastly, place all of your brain images in a single directory with no other images in it.
+Place all of your brain images in a single directory. For best results, please make sure that all of your brain images are 8-bit, and in .png format.
 
 Alternatively, you can analyze an image stack in .tif format. Simply place the .tif image stack in an otherwise empty folder, and MesoNet will analyze all images in the stack.
 
@@ -65,20 +65,20 @@ You should see a screen like this:
 
 ![The screen that appears after selecting a save folder](https://github.com/bf777/MesoNet/blob/master/img/step2_SEP30.PNG)
 
-6. For "DLC config folder", if you are using your own DeepLabCut model to identify anatomical landmarks on the mouse cortex, locate the config.yaml file for that model here. Otherwise, the system will use a default model included with MesoNet (at the path shown in the box at "DLC config folder" when you start up MesoNet).
+6. For "DLC config folder", if you are using your own DeepLabCut model to identify landmarks on the mouse cortex, locate the config.yaml file for that model here. Otherwise, the system will use a default model included with MesoNet (at the path shown in the box at "DLC config folder" when you start up MesoNet).
 
 You can now use the arrow buttons at the bottom of the screen, or the left and right arrow keys on your keyboard, to browse through all of the images that MesoNet will analyze.
 
 7. Now you can configure the settings on the right side of the screen:
 * Select the U-Net model that you want to use to find the edges of the cortex (important if you've trained more than one model!) If you're looking for a model and can't find it here, check the `models` folder in the MesoNet git repository and ensure that your desired .hdf5 model is there.
 * Select "Save predicted regions as .mat files" if you want to export each brain region as a region of interest (ROI) as a MATLAB (.mat) file. Select this if you have a workflow that involves detecting activity in specific brain regions through MATLAB or Octave (e.g. overlaying an ROI on functional brain imaging to identify activity in a specific brain region).
-* Select "Use U-net for alignment" if you have a U-net model selected from the list above and you wish to constrain the aligned atlas to within the borders of the visible cortex.
+* Select "Use U-Net for alignment" if you have a U-Net model selected from the list above and you wish to constrain the aligned atlas to within the borders of the visible cortex.
 * Select "Draw olfactory bulbs" if the olfactory bulbs are visible in all images.
 * Select "Align atlas to brain" if you wish to register a standardized atlas to the brain images. Uncheck this option if, instead, you wish to normalize and align the brain images to a stationary standardized atlas. The latter approach may allow the brain regions to be identified in a more consistent manner, but requires transformation back to the native space of the brain for follow-up analyses if you do not want to work in normalized space. 
 * Select "Align using sensory map" *only* if you have images of functional activity in the brain, and a set of coordinates for peaks of functional activity overlaid on a brain atlas that corresponds to these images. This will allow you to use your functional activity data to potentially improve the quality of the brain region predictions. If you have such images, create a folder with one subfolder for each brain image you plan to analyze. For example, if you're analyzing images 0, 1, 2, 3, ... create subfolders 0, 1, 2, 3, ... Within each subfolder, place three images of functional activity for that specific brain. The peaks of functional activity in each image should ideally represent regions that are consistently activated given a specific activity (e.g. whisker stimulation). Make sure to locate the folder containing your sensory map subfolders under "Sensory map folder".
-* Select "Plot DLC landmarks on final image" to plot the anatomical landmarks as predicted by DeepLabCut as *large* circles, and the the landmarks on the aligned atlas as *small circles*. For best results, points of corresponding colour should be as close to each other as possible.
+* Select "Plot DLC landmarks on final image" to plot the landmarks as predicted by DeepLabCut as *large* circles, and the the landmarks on the aligned atlas as *small circles*. For best results, points of corresponding colour should be as close to each other as possible.
 * Select "Align based on first brain image only" to only calculate a transformation (brain-to-atlas or atlas-to-brain) based on the first brain image only (as opposed to individually for each brain image). This can save time if all of your brain images are from the same animal and are perfectly aligned.
-* The remaining nine check-boxes allow you to select the anatomical landmarks to be used in the alignment. You can align with as few as two landmarks or as many as nine landmarks; the default (from the included, default DeepLabCut model) is nine landmarks, which are as follows (with stereotaxic coordinates relative to bregma, in mm):
+* The remaining nine check-boxes allow you to select the landmarks to be used in the alignment. You can align with as few as two landmarks or as many as nine landmarks; the default (from the included, default DeepLabCut model) is nine landmarks, which are as follows (with stereotaxic coordinates relative to bregma, in mm):
 1. **Left:** Anterolateral tip of the left parietal bone (-2.83, -1.99).
 2. **Top left:** Left frontal pole (-1.66, -3.09).
 3. **Bottom left:** Posterior tip of the left retrosplenial region (-0.77, 3.64).
@@ -89,12 +89,12 @@ You can now use the arrow buttons at the bottom of the screen, or the left and r
 8. **Top right:** Right frontal pole (1.66, -3.09).
 9. **Bottom right:** Posterior tip of the right retrosplenial region (0.77, 3.64).
 
-* When you've defined your input images, a save folder, and U-net model (and optionally a set of sensory maps), click "Predict brain regions using landmarks". Select this option to automatically predict brain regions in all of your brain images. After running this step (which may take several minutes depending on your processor speed), the GUI will look something like this:
+* When you've defined your input images, a save folder, and U-Net model (and optionally a set of sensory maps), click "Predict brain regions using landmarks". Select this option to automatically predict brain regions in all of your brain images. After running this step (which may take several minutes depending on your processor speed), the GUI will look something like this:
 
 ![The screen that appears after running "Predict brain regions using landmarks"](https://github.com/bf777/MesoNet/blob/master/img/output_SEP30.PNG)
 
 * The numerical labels on this brain image correspond to the order in which MesoNet identified the brain regions in your image. In general, brain regions in each image which have the same number are considered by MesoNet to be the same brain region. If you selected the "Save predicted regions as .mat files" checkbox, the numbers on those files also correspond to the brain regions you see here. 
-* Leave "Predict brain regions directly using pretrained U-net model" alone unless you have a machine learning model (selected in the white box above) that you've trained to segment your specific brain images. If you do have such a model, click this button to predict the shape and location of each brain region in your brain image based on your model.
+* Leave "Predict brain regions directly using pretrained U-Net model" alone unless you have a machine learning model (selected in the white box above) that you've trained to segment your specific brain images. If you do have such a model, click this button to predict the shape and location of each brain region in your brain image based on your model.
 
 * You can browse through the segmented brain images using the left and right arrow buttons at the bottom of the screen, or the left and right arrow keys on your keyboard.
 
