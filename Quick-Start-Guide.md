@@ -60,7 +60,7 @@ You should see a screen like this:
 
 ![The screen that appears when you start MesoNet](https://github.com/bf777/MesoNet/blob/master/img/step1_NOV16.PNG)
 
-4. Next to "Input folder" at the top of the screen, click "Browse..." and select a folder containing your brain images (or single .tif image stack), which should be in the format outlined above in the Preparation section. Don't be alarmed if nothing appears in the directory - if you have images matching these criteria in the directory, they will appear in the GUI!
+4. Next to "Input folder" at the top of the screen, click "Browse..." and select a folder containing your brain images (.png, .npy, and .mat will work) or a single .tif, .npy, or .mat image stack, which should be in the format outlined above in the Preparation section. Don't be alarmed if nothing appears in the directory - if you have images matching these criteria in the directory, they will appear in the GUI!
 5. Next to "Save folder" at the top of the screen, click "Browse..." and select (or create) an empty folder to which you want to save your analyses. After you've selected the folder, you should see a screen that looks like this:
 
 ![The screen that appears after selecting a save folder](https://github.com/bf777/MesoNet/blob/master/img/step2_NOV16.PNG)
@@ -91,7 +91,13 @@ You can now use the arrow buttons at the bottom of the screen, or the left and r
 8. **Top right:** Right frontal pole (1.66, -3.09).
 9. **Bottom right:** Posterior tip of the right retrosplenial region (0.77, 3.64).
 
-* When you've defined your input images, a save folder, and U-Net model (and optionally a set of sensory maps), click "Predict brain regions using landmarks". Select this option to automatically predict brain regions in all of your brain images. After running this step (which may take several minutes depending on your processor speed), the GUI will look something like this:
+* Click on "Open VoxelMorph settings" to define options for the VoxelMorph stage of the workflow, which carries out a second, model-based transformation of local functional regions based on a pre-trained model. The following window will appear (it might be behind the current window):
+
+* Next to "Template file location", select the folder containing a template file to which the brain image will be registered. This will usually be a functional brain image containing functional motifs to which you want to align an input functional image. This image can be in .png, .mat, or .npy format.
+* Only change "Flow file location" if you want to apply transformations based on an existing VoxelMorph deformation field (such as the .npy file that is output alongside each atlas in `output_mask`. If you define an existing flow file to use, make sure to check "Use existing transformation" in order to use that flow file.
+* In the box to the right, select the VoxelMorph model that will be used to compute the transformation. Any models you add should be placed in the `models/voxelmorph` subfolder of the MesoNet git repository; they will then appear in this list.
+
+* When you've defined your input images, a save folder, and U-Net model (and optionally a set of sensory maps), return to the main window and click "Predict brain regions using landmarks". Select this option to automatically predict brain regions in all of your brain images. After running this step (which may take several minutes depending on your processor speed), the GUI will look something like this:
 
 ![The screen that appears after running "Predict brain regions using landmarks"](https://github.com/bf777/MesoNet/blob/master/img/output_NOV16.PNG)
 
