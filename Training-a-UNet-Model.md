@@ -147,7 +147,7 @@ output_file = 'path/to/input/folder'
 ```
 config_file = mesonet.config_project(input_file, output_file, 'train')
 ```
-The 'train' command indicates that this config file will be used to define the parameters for a new model. This step will generate a config file in the `output_file` directory (i.e. save directory) that you defined. You can open this file (`mesonet_train_config.yaml`) with any text editor; the details of its parameters can be found in the [Training config file](#training-config-file) section of the [Config File Guide](#config-file-guide) below.
+The 'train' command indicates that this config file will be used to define the parameters for a new model. This step will generate a config file in the `output_file` directory (i.e. save directory) that you defined. You can open this file (`mesonet_train_config.yaml`) with any text editor; the details of its parameters can be found in the [Training config file](https://github.com/bf777/MesoNet/wiki/Config-File-Guide#training-config-file) section of the [Config File Guide](https://github.com/bf777/MesoNet/wiki/Config-File-Guide).
 
 If you didn't type 'config_file =' before the command above, define the path to this config file by running:
 ```
