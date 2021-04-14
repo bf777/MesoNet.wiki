@@ -39,8 +39,6 @@ When you are _testing_ a MesoNet model, MesoNet will output a config file called
 
 `align_once`: if True, carries out all alignments based on the alignment of the first atlas and brain. This can save time if you have many frames of the same brain with a fixed camera position.
 
-`align_once`: if True, carries out all alignments based on the alignment of the first atlas and brain. This can save time if you have many frames of the same brain with a fixed camera position.
-
 `original_label`: if True, uses a brain region labeling approach that attempts to automatically sort brain regions in a consistent order (left to right by hemisphere, then top to bottom for vertically aligned regions). This approach may be more flexible if you're using a custom brain atlas (i.e. not one in which region is filled with a unique number).
 
 `use_voxelmorph`: Choose whether or not to apply a local deformation registration for image registration,  using a voxelmorph model. 
