@@ -31,6 +31,8 @@ When you are _testing_ a MesoNet model, MesoNet will output a config file called
 
 `use_unet`: Choose whether or not to identify the borders of the cortex using a U-Net model.
 
+`use_dlc`: Choose whether or not to try and register the atlas and brain image using a DeepLabCut model.
+
 `atlas_to_brain_align`: If True, registers the atlas to each brain image. If False, registers each brain image to the atlas.
 
 `plot_landmarks`: If True, plots DeepLabCut landmarks (large circles) and original alignment landmarks (small circles) on final brain image.
@@ -40,6 +42,20 @@ When you are _testing_ a MesoNet model, MesoNet will output a config file called
 `align_once`: if True, carries out all alignments based on the alignment of the first atlas and brain. This can save time if you have many frames of the same brain with a fixed camera position.
 
 `original_label`: if True, uses a brain region labeling approach that attempts to automatically sort brain regions in a consistent order (left to right by hemisphere, then top to bottom for vertically aligned regions). This approach may be more flexible if you're using a custom brain atlas (i.e. not one in which region is filled with a unique number).
+
+`use_voxelmorph`: Choose whether or not to apply a local deformation registration for image registration,  using a voxelmorph model. 
+
+`exist_transform`: if True, uses an existing voxelmorph transformation field for all data instead of predicting  a new transformation. 
+
+`voxelmorph_model`: the name of a .h5 model located in the models folder of the git repository for MesoNet,  generated using voxelmorph and containing weights for a voxelmorph local deformation model. 
+
+`template_path`: the path to a template atlas (.npy or .mat) to which the brain image will be aligned in  voxelmorph. 
+
+`flow_path`: the path to a voxelmorph transformation field that will be used to transform all data instead of  predicting a new transformation if exist_transform is True. 
+
+`coords_input_file`: The path to a file with DeepLabCut coordinates based on which a DeepLabCut transformation  should be carried out. 
+
+`atlas_label_list`: A list of aligned atlases in which each brain region is filled with a unique numeric label.  This allows for consistent identification of brain regions across images. If original_label is True, this is an  empty list.
 
 `model`: The location (within the MesoNet repository) of a U-Net model to be used for finding the boundaries of the brain region (as the default model does), or (if you have a specially trained model for this purpose) segmenting the entire brain into regions without the need for atlas alignment. Only choose another model if you have another model that you would like to use for segmenting the brain. 
 
