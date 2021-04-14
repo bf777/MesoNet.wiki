@@ -112,3 +112,5 @@ When you are _training_ a MesoNet model, MesoNet will output a config file calle
 `epochs`: During U-Net training, the number of epochs for which the model will run. Defaults to 60 epochs (set  lower for online learning, e.g. if augmenting existing model).
 
 `bodyparts` (default: ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I']): The names and numbers of landmarks (bodyparts in DeepLabCut) to label in the DeepLabCut model.
+
+`rotation_range, `width_shift_range`, `height_shift_range`, `shear_range`, `zoom_range`, `horizontal_flip`, `fill_mode`:  Keras image augmentation parameters for U-Net model training. See the [Keras documentation](https://keras.io/api/preprocessing/image/) for  full documentation.
