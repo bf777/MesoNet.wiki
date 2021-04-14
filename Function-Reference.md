@@ -45,7 +45,7 @@ Generates a config file (mesonet_train_config.yaml or mesonet_test_config.yaml, 
 
 `mat_save`: Choose whether or not to export each predicted cortical region, each region's centre point, and the overall region of the brain to a .mat file (True = output .mat files, False = don't output .mat files).
 
-`threshold`:  Adjusts the sensitivity of the algorithm used to define individual brain regions from the brain atlas. NOTE: Changing this number may significantly change the quality of the brain region predictions; only change it if your brain images are not being segmented properly! In general, increasing this number causes each brain region contour to be smaller (less like the brain atlas); decreasing this number causes each brain region contour to be larger (more like the brain atlas). 
+`threshold`:  Adjusts the sensitivity of the algorithm used to define individual brain regions from the brain atlas. NOTE: Changing this number may significantly change the quality of the brain region predictions; only change  it if your brain images are not being segmented properly! In general, increasing this number causes each brain region contour to be smaller (less like the brain atlas); decreasing this number causes each brain region contour to be larger (more like the brain atlas). 
 
 `olfactory_check`: If True, draws olfactory bulb contours on the brain image. 
 
