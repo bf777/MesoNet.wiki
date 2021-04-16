@@ -84,8 +84,8 @@ You can now use the arrow buttons at the bottom of the screen, or the left and r
 
 * The remaining nine check-boxes allow you to select the landmarks to be used in the alignment. You can align with as few as two landmarks or as many as nine landmarks; the default (from the included, default DeepLabCut model) is nine landmarks, which are as follows (with stereotaxic coordinates relative to bregma, in mm):
 
-| Position | Description | Coordinates (mm) |
-| -------- | :----------: | :------------ |
+| Position | Definition | Coordinates (mm) |
+| -------- | :--------- | :--------------- |
 |1. **Left** | Anterolateral tip of the left parietal bone | (-3.13, 2.19) |
 |2. **Top left** | Left frontal pole | (-1.83, 3.41) |
 |3. **Bottom left** | Posterior tip of the left retrosplenial region | (-0.85, -4.02) |
