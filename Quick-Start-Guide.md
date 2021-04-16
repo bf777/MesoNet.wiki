@@ -83,15 +83,18 @@ You can now use the arrow buttons at the bottom of the screen, or the left and r
 * Select "Use old label consistency method (less consistent)" to try and assign labels to brain regions by brain hemisphere. This method may not assign labels consistently between brain images because it is partly dependent on the positioning of the contours. The method used when this box is not checked requires a brain atlas (in .csv format) that has each brain region filled with a unique numeric label; it provides very high consistency in the labels of the brain regions between brain images. Note: this method is used in the VoxelMorph and sensory map alignment approaches because of the non-linear transformations involved in each approach - which are not compatible with the data format that stores the brain atlas containing labels.
 
 * The remaining nine check-boxes allow you to select the landmarks to be used in the alignment. You can align with as few as two landmarks or as many as nine landmarks; the default (from the included, default DeepLabCut model) is nine landmarks, which are as follows (with stereotaxic coordinates relative to bregma, in mm):
-1. **Left:** Anterolateral tip of the left parietal bone (-2.83, -1.99).
-2. **Top left:** Left frontal pole (-1.66, -3.09).
-3. **Bottom left:** Posterior tip of the left retrosplenial region (-0.77, 3.64).
-4. **Top centre:** Cross point between the median line and the line which connects the left and right frontal pole (0, -3.09).
-5. **Bregma** (0, 0).
-6. **Lambda:** Anterior tip of the interparietal bone (0, 3.16).
-7. **Right:** Anterolateral tip of the right parietal bone (2.83, -1.99).
-8. **Top right:** Right frontal pole (1.66, -3.09).
-9. **Bottom right:** Posterior tip of the right retrosplenial region (0.77, 3.64).
+
+| Position | Description | Coordinates (mm) |
+| -------- | :----------: | :------------ |
+|1. **Left** | Anterolateral tip of the left parietal bone | (-3.13, 2.19) |
+|2. **Top left** | Left frontal pole | (-1.83, 3.41) |
+|3. **Bottom left** | Posterior tip of the left retrosplenial region | (-0.85, -4.02) |
+|4. **Top centre** | Cross point between the median line and the line which connects the left and right frontal pole | (0, 3.41) |
+|5. **Bregma** | Bregma | (0, 0) |
+|6. **Lambda** | Anterior tip of the interparietal bone | (0, -3.49) |
+|7. **Right** | Anterolateral tip of the right parietal bone | (3.13, 2.19) |
+|8. **Top right** | Right frontal pole | (1.83, 3.41) |
+|9. **Bottom right** | Posterior tip of the right retrosplenial region | (0.85, -4.02) |
 
 * Click on "Open VoxelMorph settings" to define options for the VoxelMorph stage of the workflow, which carries out a second, model-based transformation of local functional regions based on a pre-trained model. The following window will appear (it might be behind the current window):
 
