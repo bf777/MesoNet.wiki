@@ -6,6 +6,13 @@ MesoNet can be used in one of two ways:
 * through a **graphical user interface (GUI)**, which doesn't require you to type any code. This method is useful if you have a set of brain images and you want to predict and export the brain regions from each image, and aren't interested in customizing various parameters such as the machine learning model parameters or the brain atlases used to make predictions.
 * through a **command line interface (CLI)**, which requires you to type a minimal amount of code using IPython. This method is useful if you're using a Jupyter notebook, Colab environment, or another environment that doesn't easily support GUIs, or if you want to customize various parameters in the code.
 
+Additionally, MesoNet can be used through three approaches:
+1. **Landmark estimation (DeepLabCut)**: Given a pre-trained DeepLabCut model that was trained to associate anatomical landmarks with corresponding points on atlases of brain regions, register the brain imaging data and an atlas of brain regions using affine transformations. This approach is useful if your data has common anatomical landmarks and is the most robust to variations in image quality and orientation within your data.
+2. **U-Net**: Given a pre-trained U-Net model that was trained to associate brain imaging data with atlases of brain regions, predict the locations of brain regions in the data without the use of landmarks. This approach is useful if one wishes to mark functional regions based on more complex features of the data (e.g. a motif-based functional map) than landmarks.
+3. **VoxelMorph**: Given a pre-trained VoxelMorph model that was trained to compute a non-linear transformation between a template functional brain atlas and brain image data, predict the locations of brain regions in the data without the use of landmarks. In particular, this approach can align a user-defined template functional atlas to each input brain image. This approach is useful if your images are consistently oriented and you want to compare the predicted locations of brain regions across different images.
+
+Each of these approaches can be combined with the others in a variety of ways, and each approach can be included or excluded through the GUI or CLI. 
+
 Let's go through how you can use each method to predict and export brain regions:
 
 ## Preparation
@@ -72,9 +79,9 @@ You can now use the arrow buttons at the bottom of the screen, or the left and r
 7. Now you can configure the settings on the right side of the screen:
 * Select the U-Net model that you want to use to find the edges of the cortex (important if you've trained more than one model!) If you're looking for a model and can't find it here, check the `models` folder in the MesoNet git repository and ensure that your desired .hdf5 model is there.
 * Select "Save predicted regions as .mat files" if you want to export each brain region as a region of interest (ROI) as a MATLAB (.mat) file. Select this if you have a workflow that involves detecting activity in specific brain regions through MATLAB or Octave (e.g. overlaying an ROI on functional brain imaging to identify activity in a specific brain region).
-* Select "Use U-Net for alignment" if you have a U-Net model selected from the list above and you wish to constrain the aligned atlas to within the borders of the visible cortex.
-* Select "Use DeepLabCut for alignment" if you have a DeepLabCut model and you wish to align the atlas and brain based on landmarks defined in this model.
-* Select "Use VoxelMorph for alignment" if you have a VoxelMorph model and wish to align brain regions within the borders of the cortex based on a provided template.
+* Select "Use U-Net for alignment" if you have a U-Net model selected from the list above and you wish to constrain the aligned atlas to within the borders of the visible cortex. **This enables the U-Net approach**.
+* Select "Use DeepLabCut for alignment" if you have a DeepLabCut model and you wish to align the atlas and brain based on landmarks defined in this model. **This enables the Landmark Estimation (DeepLabCut) approach**.
+* Select "Use VoxelMorph for alignment" if you have a VoxelMorph model and wish to align brain regions within the borders of the cortex based on a provided template. **This enables the VoxelMorph approach**.
 * Select "Draw olfactory bulbs" if the olfactory bulbs are visible in all images.
 * Select "Align atlas to brain" if you wish to register a standardized atlas to the brain images. Uncheck this option if, instead, you wish to normalize and align the brain images to a stationary standardized atlas. The latter approach may allow the brain regions to be identified in a more consistent manner, but requires transformation back to the native space of the brain for follow-up analyses if you do not want to work in normalized space. 
 * Select "Align using sensory map" *only* if you have images of functional activity in the brain, and a set of coordinates for peaks of functional activity overlaid on a brain atlas that corresponds to these images. This will allow you to use your functional activity data to potentially improve the quality of the brain region predictions. If you have such images, create a folder with one subfolder for each brain image you plan to analyze. For example, if you're analyzing images 0, 1, 2, 3, ... create subfolders 0, 1, 2, 3, ... Within each subfolder, place three images of functional activity for that specific brain. The peaks of functional activity in each image should ideally represent regions that are consistently activated given a specific activity (e.g. whisker stimulation). Make sure to locate the folder containing your sensory map subfolders under "Sensory map folder".
@@ -177,6 +184,7 @@ activate DLC-GPU
 input_file = 'path/to/input/folder'
 ```
 where path/to/input/folder is the folder containing your input images (make sure they're in the format discussed above in [Preparation](#preparation)). If you're on Windows, make sure to add an r before the first single quote (e.g. `r'C:\...'`).
+
 4. Now, define the folder to which you'll save the output brain images:
 ```
 output_file = 'path/to/input/folder'
@@ -185,7 +193,9 @@ output_file = 'path/to/input/folder'
 ```
 config_file = mesonet.config_project(input_file, output_file, 'test')
 ```
-The 'test' command indicates that this config file will be used to apply an existing model to predict brain regions. We'll be adding the ability to train a new brain region segmentation model through this method soon! This step will generate a config file in the `output_file` directory (i.e. save directory) that you defined. You can open this file (`mesonet_test_config.yaml`) with any text editor; the details of its parameters can be found [here](https://github.com/bf777/MesoNet/wiki/Config-File-Guide).
+The 'test' command indicates that this config file will be used to apply an existing model to predict brain regions. We'll be adding the ability to train a new brain region segmentation model through this method soon! This step will generate a config file in the `output_file` directory (i.e. save directory) that you defined. You can open this file (`mesonet_test_config.yaml`) with any text editor; the details of its parameters can be found [here](https://github.com/bf777/MesoNet/wiki/Config-File-Guide). 
+
+Note: the parameters `use_dlc`, `use_unet`, and `use_voxelmorph` will activate the **Landmark Estimation (DeepLabCut) approach**, the **U-Net approach**, and the **VoxelMorph approach**, respectively, if set to `True`.
 
 If you didn't type 'config_file =' before the command above, define the path to this config file by running:
 ```
