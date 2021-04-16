@@ -195,7 +195,7 @@ config_file = mesonet.config_project(input_file, output_file, 'test')
 ```
 The 'test' command indicates that this config file will be used to apply an existing model to predict brain regions. We'll be adding the ability to train a new brain region segmentation model through this method soon! This step will generate a config file in the `output_file` directory (i.e. save directory) that you defined. You can open this file (`mesonet_test_config.yaml`) with any text editor; the details of its parameters can be found [here](https://github.com/bf777/MesoNet/wiki/Config-File-Guide). 
 
-Note: the parameters `use_dlc`, `use_unet`, and `use_voxelmorph` will activate the **Landmark Estimation (DeepLabCut) approach**, the **U-Net approach**, and the **VoxelMorph approach**, respectively, if set to `True`.
+NOTE: the parameters `use_dlc`, `use_unet`, and `use_voxelmorph` will activate the **Landmark Estimation (DeepLabCut) approach**, the **U-Net approach**, and the **VoxelMorph approach**, respectively, if set to `True`.
 
 If you didn't type 'config_file =' before the command above, define the path to this config file by running:
 ```
