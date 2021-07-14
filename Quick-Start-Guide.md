@@ -74,6 +74,12 @@ You should see a screen like this:
 
 ![The screen that appears after selecting a save folder](https://github.com/bf777/MesoNet/blob/master/img/step2_JUL14.PNG)
 
+You now have two options: 
+
+- If you would like to use one of the five pipelines outlined at the top of this page with their default options, click the corresponding button on the rightmost column of the screen under the heading **Quick Start: automated pipelines**. If you choose to use one of these pipelines, you do **not** need to select any other options **unless** you are using the the **Atlas to brain + sensory maps** pipeline - you can skip to step 8 on this page. If you are using this pipeline, go to "Sensory map folder" and select a folder containing a subfolder for each input brain image, named after that brain image without the file extension (e.g. `10.png` -> folder named `10`). Within each subfolder, place three images of functional activity for that specific brain. The peaks of functional activity in each image should ideally represent regions that are consistently activated given a specific activity (e.g. whisker stimulation).
+
+- Alternatively, if you would like to define your own pipeline using custom options, continue to follow the steps below.
+
 6. For "DLC config folder", if you are using your own DeepLabCut model to identify landmarks on the mouse cortex, locate the config.yaml file for that model here. Otherwise, the system will use a default model included with MesoNet (at the path shown in the box at "DLC config folder" when you start up MesoNet).
 
 You can now use the arrow buttons at the bottom of the screen, or the left and right arrow keys on your keyboard, to browse through all of the images that MesoNet will analyze.
