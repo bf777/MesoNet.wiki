@@ -46,10 +46,11 @@ mesonet.gui_start()
 4. Input folder: select input images
 5. OPTIONAL: Inspect images using arrow keys/buttons
 6. Output folder: select folder to which you'll output images
-7. Select U-net model to use in list on right
-8. OPTIONAL: Select options and landmarks to use
-9. Click "Predict brain regions using landmarks"
-10. Check outputs (segmented brain image in GUI, other outputs in selected output folder)
+7. CHOICE: Select a default pipeline on the rightmost column and skip to step 11, OR continue following instructions below.
+8. Select U-Net model to use in list on right
+9. OPTIONAL: Select options and landmarks to use
+10. Click "Predict brain regions using landmarks"
+11. Check outputs (segmented brain image in GUI, other outputs in selected output folder)
 
 ### Complete guide:
 
