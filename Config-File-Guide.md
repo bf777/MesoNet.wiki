@@ -24,6 +24,8 @@ When you are _testing_ a MesoNet model, MesoNet will output a config file called
 
 `sensory_path` (no default): The full path to the folder containing the functional images optionally used for further aligning each input brain image. Ensure that this folder contains one folder for each input brain image, with three sensory images from that particular brain in each subfolder.
 
+`mask_generate`: (default = `True`): If mask_generate is True, running the function predict_regions will only generate U-Net based masks without an atlas-to-brain alignment.
+
 `threshold` (default: `0.0001`): Adjusts the sensitivity of the algorithm used to define individual brain regions from the brain atlas. 
 **NOTE:** Changing this number may significantly change the quality of the brain region predictions; only change it if your brain images are not being segmented properly! In general, increasing this number causes each brain region contour to be smaller (less like the brain atlas); decreasing this number causes each brain region contour to be larger (more like the brain atlas).
 
