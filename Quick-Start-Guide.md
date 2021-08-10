@@ -18,6 +18,8 @@ Each of these approaches can be combined with the others in a variety of ways, a
 Let's go through how you can use each method to predict and export brain regions:
 
 ## Preparation
+If you wish to use a U-Net model to segment the borders of the cortex, go to the git repository for MesoNet that you have downloaded to your computer > `mesonet` subfolder, then create a `models` folder there and input an .hdf5 format MesoNet model. To use a VoxelMorph model to additionally align a motif-based functional map (MBFM) using local deformation, create a subfolder within `models` called `voxelmorph` and input an .h5 format VoxelMorph model.
+
 Place all of your brain images in a single directory. For best results, please make sure that all of your brain images are 8-bit, and in .png format.
 
 Alternatively, you can analyze an image stack in .tif format. Simply place the .tif image stack in an otherwise empty folder, and MesoNet will analyze all images in the stack.
