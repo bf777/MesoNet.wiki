@@ -18,6 +18,8 @@ Each of these approaches can be combined with the others in a variety of ways, a
 Let's go through how you can use each method to predict and export brain regions:
 
 ## Preparation
+In most cases, MesoNet requires a DeepLabCut model to identify anatomical landmarks in your brain images. For ease of use, go to the git repository for MesoNet that you have downloaded to your computer > `mesonet` subfolder, then create a `models` folder and input a DeepLabCut project folder (the default is the one provided on our [OSF repository](https://osf.io/svztu/): `atlas-DongshengXiao-2020-08-03`).
+
 If you wish to use a U-Net model to segment the borders of the cortex, go to the git repository for MesoNet that you have downloaded to your computer > `mesonet` subfolder, then create a `models` folder there and input an .hdf5 format MesoNet model. To use a VoxelMorph model to additionally align a motif-based functional map (MBFM) using local deformation, create a subfolder within `models` called `voxelmorph` and input an .h5 format VoxelMorph model.
 
 Place all of your brain images in a single directory. For best results, please make sure that all of your brain images are 8-bit, and in .png format.
