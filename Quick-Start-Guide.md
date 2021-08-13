@@ -116,6 +116,8 @@ You can now use the arrow buttons at the bottom of the screen, or the left and r
 |8. **Top right** | Right frontal pole | (1.83, 3.41) |
 |9. **Bottom right** | Posterior tip of the right retrosplenial region | (0.85, -4.02) |
 
+For best alignment results, try and select as many landmarks as are present in your data, or at least two points in each hemisphere (left and right), as well as at least two of `Top centre`, `Bregma`, and `Lambda`.
+
 * Click on "Open VoxelMorph settings" to define options for the VoxelMorph stage of the workflow, which carries out a second, model-based transformation of local functional regions based on a pre-trained model. The following window will appear (it might be behind the current window):
 
 ![The screen that appears when you click "Open VoxelMorph settings"](https://github.com/bf777/MesoNet/blob/master/img/voxelmorph_window.PNG)
