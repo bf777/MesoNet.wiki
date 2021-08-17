@@ -116,7 +116,7 @@ You can now use the arrow buttons at the bottom of the screen, or the left and r
 |8. **Top right** | Right frontal pole | (1.83, 3.41) |
 |9. **Bottom right** | Posterior tip of the right retrosplenial region | (0.85, -4.02) |
 
-For best alignment results, try and select as many landmarks as are present in your data, or at least two points in each hemisphere (left and right), as well as at least two of `Top centre`, `Bregma`, and `Lambda`. If you leave all of the landmarks selected, the ones used for alignment by default will be `Left`, `Top centre`, `Lambda`, and `Top right`.
+For best alignment results, try and select as many landmarks as are present in your data, or at least two points in each hemisphere (left and right), as well as at least two of `Top centre`, `Bregma`, and `Lambda`. If you leave all of the landmarks selected, the ones used for alignment by default will be `Left`, `Top centre`, `Lambda`, and `Top right`. If you deselect any of these four landmarks, the first three landmarks you selected in the left hemisphere and the last three landmarks you selected in the right hemisphere will be used. For example, if you deselect landmarks 1 (`Left`) and 9 (`Bottom right`), the landmarks that will be used are 2, 3, and 4 in the left hemisphere and 8, 7, and 6 in the right hemisphere.
 
 * Click on "Open VoxelMorph settings" to define options for the VoxelMorph stage of the workflow, which carries out a second, model-based transformation of local functional regions based on a pre-trained model. The following window will appear (it might be behind the current window):
 
