@@ -62,7 +62,7 @@ mesonet.gui_start()
 ```
 activate DLC-GPU
 ```
-2. Start IPython by typing `ipython` at the command line.
+2. After going to any directory outside of the MesoNet git repository folder, start IPython by typing `ipython` at the command line.
 3. To start the gui for applying an existing model to your dataset, type:
 ```
 import mesonet
